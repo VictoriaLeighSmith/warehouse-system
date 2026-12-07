@@ -26,4 +26,19 @@ public class OrderController {
     public Order createOrder(@Valid @RequestBody Order order) {
         return orderService.createOrder(order);
     }
+
+    @GetMapping("/priority/inorder")
+    public List<Order> getAllOrdersByPriority() {
+        return orderService.getOrdersInPriorityOrder();
+    }
+
+    @GetMapping("/priority/highest")
+    public Order getOrderByHighestPriority() {
+        return orderService.getHighestPriorityOrder();
+    }
+
+    @GetMapping("/priority/lowest")
+    public Order getOrderByLowestPriority() {
+        return orderService.getLowestPriorityOrder();
+    }
 }

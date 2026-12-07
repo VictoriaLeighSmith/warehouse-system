@@ -14,10 +14,12 @@ public class OrderService {
 
     private final OrderRepository orderRepository;
     private final CustomerRepository customerRepository;
+    private final OrderBST orderBST;
 
     public OrderService(OrderRepository orderRepository, CustomerRepository customerRepository) {
         this.orderRepository = orderRepository;
         this.customerRepository = customerRepository;
+        this.orderBST = new OrderBST();
     }
 
     public List<Order> getAllOrders() {
@@ -40,7 +42,21 @@ public class OrderService {
         newOrder.setOrderDate(LocalDate.now());
         newOrder.setPriorityLevel(order.getPriorityLevel());
 
-        return orderRepository.save(newOrder);
+        Order savedOrder = orderRepository.save(newOrder);
+        orderBST.insert(savedOrder);
+
+        return savedOrder;
     }
 
+    public List<Order> getOrdersInPriorityOrder() {
+        return orderBST.inOrder();
+    }
+
+    public Order getHighestPriorityOrder() {
+        return orderBST.findHighest();
+    }
+
+    public Order getLowestPriorityOrder() {
+        return orderBST.findLowest();
+    }
 }
