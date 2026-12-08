@@ -1,5 +1,9 @@
 # Warehouse Inventory & Order Priority System
 
+## Demo Video
+
+[Link to demo video](https://drive.google.com/file/d/1NtKMmFBoN9J6d-UNgB5aWmbD6WwOP0A_/view?usp=sharing)
+
 ## Binary Search Tree
 
 ### 1. Why does in-order traversal return a BST's priorities in sorted order?
@@ -12,7 +16,7 @@ If you insert 1, 2, 3, 4 and 5 in that order, it would result in a BST that rese
 
 ### 3. How do average-case and worst-case time complexity differ for a BST?
 
-Average case time complexity is a scenario where nodes are spread across the left and right branches, so a search can rule out a large part of the tree at each step. Usually, that means only having to check a smaller fraction of the nodes in the three.
+Average case time complexity is a scenario where nodes are spread across the left and right branches, so a search can rule out a large part of the tree at each step. Usually, that means only having to check a smaller fraction of the nodes in the tree.
 
 Worst case time complexity is a scenario where the BST can form a long chain of nodes, like when the values in question 2 are inserted in sorted order. Searching for a value at the far end of the chain can mean checking every node from the root down.
 
